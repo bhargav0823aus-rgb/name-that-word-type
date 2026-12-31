@@ -1,4 +1,4 @@
-# Name That Word Type
+# Part-of-Speech Tagging Using a Hidden Markov Model
 
 Is *book* a noun or a verb? It depends. In *read the book* it is a noun. In *book a table* it is a verb. You work it out from the words around it, and so does this program.
 

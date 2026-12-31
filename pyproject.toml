@@ -1,5 +1,5 @@
 [project]
-name = "name-that-word-type"
+name = "part-of-speech-tagging-using-hmm"
 version = "0.1.0"
 description = "A part-of-speech tagger: hidden Markov model and the Viterbi algorithm"
 requires-python = ">=3.10"

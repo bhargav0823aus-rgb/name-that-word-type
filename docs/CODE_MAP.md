@@ -1,4 +1,4 @@
-# Code map: Name That Word Type
+# Code map: Part-of-Speech Tagging Using a Hidden Markov Model
 
 Every file, class, method and function in this project: what it does, and why it is there.
 
