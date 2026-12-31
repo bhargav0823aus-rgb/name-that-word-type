@@ -40,7 +40,7 @@ The hidden Markov model, and a simple baseline.
 | [`.__init__()`](../src/postag/model.py#L25) | Sets how much to trust word endings and rare words<br>*Takes* `extra=0.1`, `longest_ending=4`, `rare=2`, `trust=3.0` | These settings are chosen on the development data | runs when you create one |
 | [`.fit()`](../src/postag/model.py#L28) | Counts tags, words and endings in the training sentences<br>*Takes* `sentences` | This is all the learning there is | `main` in evaluate.py, `main` in plots.py |
 | [`._clues()`](../src/postag/model.py#L50) | Lists what to look at in an unknown word, from vague to exact<br>*Takes* `word` | Longer endings are more telling, but seen less often | `.fit()`, `.guess_unknown()` |
-| [`.guess_unknown()`](../src/postag/model.py#L55) | Guesses the tag of a new word from its shape and ending<br>*Takes* `word` | 7.5% of the test words are new | `.word_given_tag()` |
+| [`.guess_unknown()`](../src/postag/model.py#L55) | Guesses the tag of a new word from its shape and ending<br>*Takes* `word` | 7.5% of the test words are new | `.word_given_tag()`, `overrule` in plots.py |
 | [`.word_given_tag()`](../src/postag/model.py#L65) | Scores how well a word fits each tag<br>*Takes* `word` | One of the two things that Viterbi combines | `.trellis()` |
 | [`.trellis()`](../src/postag/model.py#L79) | Fills in the best score for every tag at every word<br>*Takes* `words` | The Viterbi algorithm: the heart of the project | `.tag()`, `trellis` in plots.py |
 | [`.tag()`](../src/postag/model.py#L98) | Follows the best path back to the start<br>*Takes* `words` | Returns the finished tags | `main` in evaluate.py, `score` in evaluate.py, `main` in plots.py, `trellis` in plots.py |
@@ -69,7 +69,8 @@ It trains the tagger again, which takes only seconds. That way the pictures show
 |---|---|---|---|
 | [`trellis()`](../src/postag/plots.py#L19) | Draws the real table for one sentence, with the best path in blue<br>*Takes* `tagger`, `words`, `path` | Makes the algorithm visible | `main` |
 | [`follow()`](../src/postag/plots.py#L45) | Draws how often each tag comes after each other tag<br>*Takes* `tagger`, `path`, `top=10` | Shows the grammar that the program found by counting | `main` |
-| [`main()`](../src/postag/plots.py#L63) | Trains the tagger and draws all three pictures | Produces the pictures in the README | you, from the command line |
+| [`overrule()`](../src/postag/plots.py#L63) | Draws three pieces of evidence for an unknown word side by side<br>*Takes* `tagger`, `word`, `before`, `after`, `path`, `tags` | Shows how the sentence can overrule the ending of a word | `main` |
+| [`main()`](../src/postag/plots.py#L87) | Trains the tagger and draws all pictures | Produces the pictures in the README | you, from the command line |
 
 ## download.py
 

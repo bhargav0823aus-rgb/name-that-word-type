@@ -119,6 +119,16 @@ A long ending says more, but it has been seen less often. So every step keeps pa
 
 The endings are learned from rare words only. New words behave like rare words. Very common words such as *the*, *is* and *was* have endings of their own, and would only confuse things.
 
+**How the sentence overrules the ending.** So far, *glimmy* looks like a noun. But the tagger also looks at its neighbours, and multiplies three pieces of evidence for each tag:
+
+![Three pieces of evidence for one unknown word](images/overrule.png)
+
+1. **The ending.** It is 4.06 times as common among nouns as among all words together, and 3.14 times as common among adjectives. A small advantage for the noun.
+2. **The word before.** After a determiner such as *the*, a noun comes in 59.4% of the cases and an adjective in 23.4%. Again the noun is ahead.
+3. **The word after.** *Wugs* is clearly a noun. Only 12.4% of nouns are followed by another noun, but 51.8% of adjectives are.
+
+Noun: 4.06 × 0.594 × 0.124 = **0.30**. Adjective: 3.14 × 0.234 × 0.518 = **0.38**. Two of the three clues were against the adjective, and it still wins, because the third one is so strong.
+
 ## Results
 
 Trained on 12,544 sentences and tested on 2,077 others (25,094 words) from emails, reviews, blogs and forums.
@@ -149,7 +159,7 @@ The main limit is memory. The model only knows the tag just before the current o
 
 ![Every file and function](docs/code-map.png)
 
-**[Read the full guide](docs/CODE_MAP.md)** to see why each of these 19 functions, classes and methods is there, and what uses it. Every name in the guide links to its code.
+**[Read the full guide](docs/CODE_MAP.md)** to see why each of these 20 functions, classes and methods is there, and what uses it. Every name in the guide links to its code.
 
 ## Run it
 

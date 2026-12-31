@@ -60,12 +60,37 @@ def follow(tagger, path, top=10):
     fig.savefig(path)
 
 
+def overrule(tagger, word, before, after, path, tags=("NOUN", "ADJ")):
+    """How the words around an unknown word can overrule its ending. Compares two tags, one piece of evidence at a time."""
+    guess, share = tagger.guess_unknown(word), lambda t: tagger.tag_count[t] / tagger.total
+    chance = lambda a, b: math.exp(tagger._log_follow[a][b])  # noqa: E731
+    evidence = [(f"The ending of “{word}”\n(compared with an average word)", [guess[t] / share(t) for t in tags], "× {:.1f}"),
+                ("Comes after a determiner", [100 * chance(before, t) for t in tags], "{:.0f}%"),
+                ("Is followed by a noun", [100 * chance(t, after) for t in tags], "{:.0f}%")]
+    evidence.append(("All three multiplied", [math.prod(values[i] for _, values, _ in evidence) / 10_000 for i in range(2)], "{:.2f}"))
+    fig, axes = plt.subplots(1, 4, figsize=(10.4, 3.1))
+    for ax, (title, values, style) in zip(axes, evidence):
+        wins = [v == max(values) for v in values]
+        bars = ax.bar(("noun", "adjective"), values, color=[BLUE if w else "#cfd8e3" for w in wins], width=0.62)
+        ax.bar_label(bars, [style.format(v) for v in values], padding=3, fontsize=11)
+        ax.set_title(title, fontsize=10)
+        ax.set_ylim(0, max(values) * 1.18)
+        ax.set_yticks([])
+        ax.spines["left"].set_visible(False)
+        ax.tick_params(length=0)
+    axes[-1].set_facecolor("#fbf3ee")
+    fig.tight_layout(w_pad=2)
+    fig.savefig(path)
+    return evidence
+
+
 def main():
     m = json.loads(Path("results/metrics.json").read_text())
     train = read("train")
     tagger = Tagger(**m["settings"]).fit(train)
     trellis(tagger, SENTENCE.split(), "images/viterbi.png")
     follow(tagger, "results/follow.png")
+    overrule(tagger, "glimmy", "DET", "NOUN", "images/overrule.png")  # She blorked the glimmy wugs
     print("model:", tagger.tag(SENTENCE.split()), "\nbaseline:", MostCommonTag().fit(train).tag(SENTENCE.split()))
     fig, ax = plt.subplots(figsize=(8, 3))
     kinds = ["all words", "seen in training", "new words"][::-1]
