@@ -32,15 +32,15 @@ The hidden Markov model, and a simple baseline.
 | [`shape()`](../src/postag/model.py#L15) | Describes how a word looks: capital, digit, hyphen and so on | A useful hint for words never seen before | `Tagger._clues` |
 | [`class Tagger`](../src/postag/model.py#L24) | Learns which tags follow each other and which words go with each tag | The main model of this project | `main` in evaluate.py, `main` in plots.py |
 | [`.__init__()`](../src/postag/model.py#L25) | Sets how much to trust word endings and rare words | These settings are chosen on the development data | runs when you create one |
-| [`.fit()`](../src/postag/model.py#L28) | Counts tags, words and endings in the training sentences | This is all the learning there is | any code that has one |
+| [`.fit()`](../src/postag/model.py#L28) | Counts tags, words and endings in the training sentences | This is all the learning there is | `main` in evaluate.py, `main` in plots.py |
 | [`._clues()`](../src/postag/model.py#L50) | Lists what to look at in an unknown word, from vague to exact | Longer endings are more telling, but seen less often | `.fit()`, `.guess_unknown()` |
 | [`.guess_unknown()`](../src/postag/model.py#L55) | Guesses the tag of a new word from its shape and ending | 7.5% of the test words are new | `.word_given_tag()` |
 | [`.word_given_tag()`](../src/postag/model.py#L65) | Scores how well a word fits each tag | One of the two things that Viterbi combines | `.trellis()` |
-| [`.trellis()`](../src/postag/model.py#L79) | Fills in the best score for every tag at every word | The Viterbi algorithm: the heart of the project | `.tag()` |
-| [`.tag()`](../src/postag/model.py#L98) | Follows the best path back to the start | Returns the finished tags | any code that has one |
+| [`.trellis()`](../src/postag/model.py#L79) | Fills in the best score for every tag at every word | The Viterbi algorithm: the heart of the project | `.tag()`, `trellis` in plots.py |
+| [`.tag()`](../src/postag/model.py#L98) | Follows the best path back to the start | Returns the finished tags | `main` in evaluate.py, `score` in evaluate.py, `main` in plots.py, `trellis` in plots.py |
 | [`class MostCommonTag`](../src/postag/model.py#L110) | Always gives a word its most common tag | The baseline to beat | `main` in evaluate.py, `main` in plots.py |
-| [`.fit()`](../src/postag/model.py#L113) | Counts the tags of every word | Nothing else to learn | any code that has one |
-| [`.tag()`](../src/postag/model.py#L121) | Looks up each word, and calls new words nouns | Has no idea of context | any code that has one |
+| [`.fit()`](../src/postag/model.py#L113) | Counts the tags of every word | Nothing else to learn | `main` in evaluate.py, `main` in plots.py |
+| [`.tag()`](../src/postag/model.py#L121) | Looks up each word, and calls new words nouns | Has no idea of context | `main` in evaluate.py, `score` in evaluate.py, `main` in plots.py |
 
 ## evaluate.py
 
