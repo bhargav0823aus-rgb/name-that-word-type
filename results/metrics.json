@@ -1,0 +1,269 @@
+{
+  "train_sentences": 12544,
+  "test_sentences": 2077,
+  "settings": {
+    "longest_ending": 5,
+    "rare": 10,
+    "trust": 3.0
+  },
+  "dev_best": 0.9213,
+  "test": {
+    "most common tag": {
+      "all words": 0.8616,
+      "seen in training": 0.9083,
+      "new words": 0.2859,
+      "words_per_second": 644337
+    },
+    "hidden Markov model": {
+      "all words": 0.9264,
+      "seen in training": 0.9401,
+      "new words": 0.7577,
+      "words_per_second": 10078
+    }
+  },
+  "test_words": 25094,
+  "share_of_new_words": 0.075,
+  "mistakes": [
+    [
+      "PROPN",
+      "NOUN",
+      259
+    ],
+    [
+      "NOUN",
+      "PROPN",
+      148
+    ],
+    [
+      "VERB",
+      "AUX",
+      108
+    ],
+    [
+      "VERB",
+      "NOUN",
+      105
+    ],
+    [
+      "NOUN",
+      "VERB",
+      89
+    ],
+    [
+      "NOUN",
+      "ADJ",
+      76
+    ],
+    [
+      "SCONJ",
+      "ADP",
+      63
+    ],
+    [
+      "ADV",
+      "ADJ",
+      55
+    ],
+    [
+      "ADV",
+      "ADP",
+      53
+    ],
+    [
+      "ADJ",
+      "VERB",
+      50
+    ],
+    [
+      "ADP",
+      "ADV",
+      48
+    ],
+    [
+      "ADJ",
+      "NOUN",
+      45
+    ]
+  ],
+  "confusion": {
+    "PRON|PRON": 2102,
+    "SCONJ|SCONJ": 276,
+    "PROPN|PROPN": 1681,
+    "VERB|PROPN": 8,
+    "ADP|ADP": 1910,
+    "PUNCT|PUNCT": 3061,
+    "VERB|VERB": 2364,
+    "NOUN|NOUN": 3760,
+    "CCONJ|CCONJ": 731,
+    "ADV|ADV": 1031,
+    "NOUN|VERB": 89,
+    "DET|DET": 1850,
+    "ADV|ADJ": 55,
+    "ADJ|VERB": 50,
+    "PROPN|VERB": 20,
+    "AUX|AUX": 1510,
+    "ADJ|ADJ": 1611,
+    "ADJ|NOUN": 45,
+    "PROPN|ADJ": 43,
+    "VERB|NOUN": 105,
+    "PART|PART": 620,
+    "VERB|ADJ": 18,
+    "AUX|VERB": 28,
+    "PRON|SCONJ": 30,
+    "PRON|DET": 21,
+    "ADV|ADP": 53,
+    "ADV|PRON": 6,
+    "ADV|INTJ": 3,
+    "SCONJ|ADP": 63,
+    "NUM|NUM": 527,
+    "NOUN|NUM": 28,
+    "VERB|AUX": 108,
+    "AUX|PRON": 1,
+    "ADP|ADV": 48,
+    "PART|AUX": 14,
+    "PROPN|NOUN": 259,
+    "NOUN|ADJ": 76,
+    "NOUN|PROPN": 148,
+    "SCONJ|PRON": 13,
+    "PUNCT|NOUN": 3,
+    "PUNCT|PART": 3,
+    "ADP|PART": 30,
+    "PROPN|NUM": 41,
+    "ADP|PROPN": 2,
+    "SYM|SYM": 100,
+    "ADJ|ADV": 40,
+    "NUM|PRON": 6,
+    "NUM|NOUN": 4,
+    "NUM|PROPN": 2,
+    "ADP|SCONJ": 22,
+    "DET|ADV": 18,
+    "ADP|CCONJ": 1,
+    "PUNCT|SYM": 27,
+    "SYM|PUNCT": 12,
+    "ADJ|PROPN": 29,
+    "NOUN|DET": 1,
+    "NOUN|AUX": 3,
+    "ADV|VERB": 4,
+    "DET|PRON": 25,
+    "SCONJ|ADV": 10,
+    "PROPN|ADV": 7,
+    "INTJ|PRON": 2,
+    "INTJ|INTJ": 98,
+    "SCONJ|PART": 10,
+    "PART|ADP": 10,
+    "PRON|PROPN": 1,
+    "SCONJ|ADJ": 1,
+    "SCONJ|PROPN": 2,
+    "PROPN|X": 10,
+    "PUNCT|X": 2,
+    "ADJ|ADP": 7,
+    "SCONJ|DET": 1,
+    "ADV|DET": 11,
+    "ADP|VERB": 4,
+    "VERB|ADP": 1,
+    "SCONJ|NOUN": 4,
+    "ADV|SCONJ": 14,
+    "PROPN|INTJ": 6,
+    "ADV|NOUN": 10,
+    "NOUN|SYM": 4,
+    "PRON|ADV": 7,
+    "X|X": 15,
+    "DET|INTJ": 3,
+    "PROPN|AUX": 2,
+    "PART|PUNCT": 3,
+    "NUM|DET": 1,
+    "NOUN|ADV": 5,
+    "X|PROPN": 6,
+    "X|PUNCT": 2,
+    "X|NOUN": 13,
+    "ADV|PART": 3,
+    "INTJ|ADJ": 3,
+    "ADJ|DET": 4,
+    "CCONJ|DET": 2,
+    "X|ADJ": 4,
+    "INTJ|PROPN": 8,
+    "ADP|NOUN": 7,
+    "ADJ|INTJ": 1,
+    "NUM|X": 2,
+    "NOUN|X": 2,
+    "PROPN|ADP": 4,
+    "AUX|NOUN": 2,
+    "NOUN|ADP": 4,
+    "VERB|ADV": 1,
+    "NOUN|PRON": 1,
+    "CCONJ|ADP": 1,
+    "SCONJ|VERB": 3,
+    "PROPN|CCONJ": 1,
+    "INTJ|VERB": 2,
+    "INTJ|NOUN": 3,
+    "SYM|NOUN": 1,
+    "PRON|NUM": 1,
+    "PART|X": 2,
+    "INTJ|ADP": 1,
+    "AUX|NUM": 1,
+    "CCONJ|NOUN": 1,
+    "INTJ|ADV": 2,
+    "ADJ|NUM": 1,
+    "INTJ|SCONJ": 2,
+    "X|ADP": 1,
+    "AUX|PROPN": 1,
+    "ADP|NUM": 1,
+    "DET|SYM": 1,
+    "NOUN|INTJ": 2,
+    "SCONJ|NUM": 1,
+    "ADV|CCONJ": 1,
+    "X|VERB": 1,
+    "PROPN|PRON": 1,
+    "PRON|ADP": 1,
+    "PRON|ADJ": 1,
+    "CCONJ|ADV": 1
+  },
+  "examples": {
+    "They can fish": [
+      "PRON",
+      "AUX",
+      "NOUN"
+    ],
+    "I left my left shoe": [
+      "PRON",
+      "VERB",
+      "PRON",
+      "VERB",
+      "NOUN"
+    ],
+    "The old man the boat": [
+      "DET",
+      "ADJ",
+      "NOUN",
+      "DET",
+      "NOUN"
+    ],
+    "She blorked the glimmy wugs": [
+      "PRON",
+      "VERB",
+      "DET",
+      "ADJ",
+      "NOUN"
+    ],
+    "Time flies like an arrow": [
+      "PROPN",
+      "VERB",
+      "ADP",
+      "DET",
+      "ADJ"
+    ],
+    "We need to book a table and read the book": [
+      "PRON",
+      "VERB",
+      "PART",
+      "VERB",
+      "DET",
+      "NOUN",
+      "CCONJ",
+      "VERB",
+      "DET",
+      "NOUN"
+    ]
+  },
+  "sentences_fully_right": 0.5364
+}
