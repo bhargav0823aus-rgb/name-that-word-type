@@ -90,6 +90,12 @@ Trained on 12,544 sentences and tested on 2,077 others (25,094 words) from email
 
 The main limit is memory. The model only knows the tag just before the current one, and never looks further back.
 
+## Code map
+
+![Every file and function](docs/code-map.png)
+
+Each box is a file. Orange boxes are the ones you run, and arrows show which file uses which. **[Read the full guide](docs/CODE_MAP.md)** for what each of the 18 functions, classes and methods does, why it is there, and what uses it.
+
 ## Run it
 
 ```bash
