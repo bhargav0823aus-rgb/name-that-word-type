@@ -42,11 +42,30 @@ def trellis(tagger, words, path):
     fig.savefig(path)
 
 
+def follow(tagger, path, top=10):
+    """How often does each common tag come after each other one? Rows add up to 100%, tags that are left out included."""
+    tags = [t for t, _ in tagger.tag_count.most_common(top)]
+    share = [[100 * math.exp(tagger._log_follow[a][b]) for b in tags] for a in tags]
+    fig, ax = plt.subplots(figsize=(7.6, 4.6))
+    ax.imshow(share, cmap="Blues", vmin=0, vmax=75, aspect="auto")
+    for i, row in enumerate(share):
+        for j, v in enumerate(row):
+            ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=9, color="white" if v > 40 else "#333333" if v >= 5 else "#aaaaaa")
+    ax.set_xticks(range(top), tags, fontsize=9)
+    ax.set_yticks(range(top), tags, fontsize=9)
+    ax.set(xlabel="... is followed by this tag (%)", ylabel="This tag ...")
+    ax.spines[:].set_visible(False)
+    ax.tick_params(length=0)
+    fig.tight_layout()
+    fig.savefig(path)
+
+
 def main():
     m = json.loads(Path("results/metrics.json").read_text())
     train = read("train")
     tagger = Tagger(**m["settings"]).fit(train)
     trellis(tagger, SENTENCE.split(), "images/viterbi.png")
+    follow(tagger, "results/follow.png")
     print("model:", tagger.tag(SENTENCE.split()), "\nbaseline:", MostCommonTag().fit(train).tag(SENTENCE.split()))
     fig, ax = plt.subplots(figsize=(8, 3))
     kinds = ["all words", "seen in training", "new words"][::-1]
